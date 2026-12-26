@@ -2,13 +2,14 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { MaintenanceRequest } from '../models/maintenance-request';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class MaintenanceRequestService {
 
-  private apiUrl = 'http://localhost:5125/api/MaintenanceRequests';
+  private apiUrl = `${environment.apiUrl}/api/MaintenanceRequests`;
 
   constructor(private http: HttpClient) {}
 

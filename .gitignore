@@ -1,0 +1,41 @@
+# Environment Variables
+.env
+.env.local
+.env.*.local
+
+# Node.js / Angular
+node_modules/
+dist/
+.angular/
+
+# .NET Build Files
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+TestResults/
+
+# Local Development Configuration
+appsettings.Development.json
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+
+# Logs
+*.log
+
+# Operating System
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary Files
+*.tmp
+*.temp
+
+# Coverage Reports
+coverage/

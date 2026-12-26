@@ -1,0 +1,376 @@
+<div class="app-layout">
+
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="brand-block">
+      <div class="brand-logo-wrapper">
+        <img src="/tn-logo.png.jpg" alt="TN Logo" class="brand-logo">
+      </div>
+
+      <div class="brand-details">
+        <h2>Thillai Nathan B</h2>
+        <p>Sample Project 1</p>
+      </div>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-section-label">PROJECT WORKSPACE</div>
+
+    <div class="sidebar-project active">
+      <div class="project-icon">H</div>
+
+      <div class="project-details">
+        <strong>Hostel Maintenance</strong>
+        <span>Management System</span>
+      </div>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-status-dot"></div>
+      <span>Project Dashboard</span>
+      <span class="online-label">Active</span>
+    </div>
+
+  </aside>
+
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <div class="page-container">
+
+      <!-- HEADER -->
+      <header class="page-header">
+
+        <div>
+          <div class="welcome-label">WELCOME TO DASHBOARD</div>
+
+          <h1>Hostel Maintenance</h1>
+
+          <p>Manage and track hostel maintenance requests</p>
+        </div>
+
+        <div class="header-badge">
+          <span class="header-badge-dot"></span>
+          Hostel Management System
+        </div>
+
+      </header>
+
+
+      <!-- STATISTICS -->
+      <section class="stats-container">
+
+        <div class="stat-card total-card">
+          <div class="stat-card-top">
+            <span>Total Requests</span>
+            <div class="stat-icon total-icon">T</div>
+          </div>
+
+          <h2>{{ requests.length }}</h2>
+          <p>All maintenance requests</p>
+        </div>
+
+
+        <div class="stat-card pending-card">
+          <div class="stat-card-top">
+            <span>Pending</span>
+            <div class="stat-icon pending-icon">P</div>
+          </div>
+
+          <h2>{{ requests.filter(r => r.status === 'Pending').length }}</h2>
+          <p>Waiting for attention</p>
+        </div>
+
+
+        <div class="stat-card progress-card">
+          <div class="stat-card-top">
+            <span>In Progress</span>
+            <div class="stat-icon progress-icon">I</div>
+          </div>
+
+          <h2>{{ requests.filter(r => r.status === 'In Progress').length }}</h2>
+          <p>Currently being handled</p>
+        </div>
+
+
+        <div class="stat-card completed-card">
+          <div class="stat-card-top">
+            <span>Completed</span>
+            <div class="stat-icon completed-icon">C</div>
+          </div>
+
+          <h2>{{ requests.filter(r => r.status === 'Completed').length }}</h2>
+          <p>Successfully completed</p>
+        </div>
+
+      </section>
+
+
+      <!-- CREATE / EDIT FORM -->
+      <section class="form-card">
+
+        <div class="section-heading">
+
+          <div>
+            <div class="section-eyebrow">REQUEST MANAGEMENT</div>
+
+            <h2>{{ isEditing ? 'Edit Request' : 'Create New Request' }}</h2>
+
+            <p>Enter the maintenance issue details below.</p>
+          </div>
+
+          <div class="form-heading-icon">+</div>
+
+        </div>
+
+
+        <form #requestForm="ngForm" (ngSubmit)="saveRequest()">
+
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label>Request Code</label>
+
+              <input
+                type="text"
+                name="requestCode"
+                [(ngModel)]="request.requestCode"
+                placeholder="Example: HMR-001"
+                required
+                maxlength="20"
+              />
+            </div>
+
+
+            <div class="form-group">
+              <label>Student Name</label>
+
+              <input
+                type="text"
+                name="studentName"
+                [(ngModel)]="request.studentName"
+                placeholder="Enter student name"
+                required
+                maxlength="100"
+              />
+            </div>
+
+
+            <div class="form-group">
+              <label>Room Number</label>
+
+              <input
+                type="text"
+                name="roomNumber"
+                [(ngModel)]="request.roomNumber"
+                placeholder="Example: A-101"
+                required
+                maxlength="20"
+              />
+            </div>
+
+
+            <div class="form-group">
+              <label>Status</label>
+
+              <select
+                name="status"
+                [(ngModel)]="request.status"
+                required
+              >
+                <option value="Pending">Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+              </select>
+
+            </div>
+
+
+            <div class="form-group full-width">
+              <label>Maintenance Issue</label>
+
+              <textarea
+                name="issue"
+                [(ngModel)]="request.issue"
+                placeholder="Describe the maintenance problem..."
+                rows="4"
+                required
+                maxlength="500"
+              ></textarea>
+            </div>
+
+          </div>
+
+
+          <!-- FORM BUTTONS -->
+          <div class="form-actions">
+
+            <button
+              type="submit"
+              class="primary-btn"
+              [disabled]="requestForm.invalid"
+            >
+              {{ isEditing ? 'Update Request' : 'Submit Request' }}
+              <span>→</span>
+            </button>
+
+
+            <button
+              type="button"
+              class="secondary-btn"
+              (click)="resetForm()"
+            >
+              Clear Form
+            </button>
+
+          </div>
+
+        </form>
+
+      </section>
+
+
+      <!-- ERROR MESSAGE -->
+      <div class="message error-message" *ngIf="errorMessage">
+        <span class="message-symbol">!</span>
+        {{ errorMessage }}
+      </div>
+
+
+      <!-- SUCCESS MESSAGE -->
+      <div class="message success-message" *ngIf="successMessage">
+        <span class="message-symbol">✓</span>
+        {{ successMessage }}
+      </div>
+
+
+      <!-- REQUEST TABLE -->
+      <section class="table-card">
+
+        <div class="section-heading table-heading">
+
+          <div>
+            <div class="section-eyebrow">OVERVIEW</div>
+
+            <h2>Maintenance Requests</h2>
+
+            <p>View, update and manage all reported issues.</p>
+          </div>
+
+
+          <button
+            class="refresh-btn"
+            (click)="loadRequests()"
+          >
+            <span>↻</span> Refresh
+          </button>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Request Code</th>
+                <th>Student Name</th>
+                <th>Room</th>
+                <th>Issue</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+
+            <tbody>
+
+              <tr *ngFor="let item of requests">
+
+                <td class="request-code">
+                  {{ item.requestCode }}
+                </td>
+
+                <td class="student-name">
+                  {{ item.studentName }}
+                </td>
+
+                <td>
+                  {{ item.roomNumber }}
+                </td>
+
+                <td class="issue-cell">
+                  {{ item.issue }}
+                </td>
+
+
+                <td>
+                  <span
+                    class="status-badge"
+                    [ngClass]="{
+                      'pending': item.status === 'Pending',
+                      'progress': item.status === 'In Progress',
+                      'completed': item.status === 'Completed'
+                    }"
+                  >
+                    {{ item.status }}
+                  </span>
+                </td>
+
+
+                <td class="action-buttons">
+
+                  <button
+                    class="edit-btn"
+                    (click)="editRequest(item)"
+                  >
+                    Edit
+                  </button>
+
+
+                  <button
+                    class="delete-btn"
+                    (click)="deleteRequest(item.id!)"
+                  >
+                    Delete
+                  </button>
+
+                </td>
+
+              </tr>
+
+
+              <tr *ngIf="requests.length === 0">
+
+                <td colspan="6" class="empty-message">
+                  <div class="empty-icon">📋</div>
+                  <strong>No maintenance requests found.</strong>
+                  <p>Create a new request to get started.</p>
+                </td>
+
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </section>
+
+
+      <!-- FOOTER -->
+      <footer class="page-footer">
+        <span>Hostel Maintenance Request Management System</span>
+        <span>Sample Project 1 · Thillai Nathan B</span>
+      </footer>
+
+    </div>
+
+  </main>
+
+</div>
